@@ -234,51 +234,101 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
           </div>
         </div>
 
-        {/* Accessible Mobile Menu */}
-        {mobileMenuOpen && (
+        {/* Accessible Mobile Menu moved to Slide-Over Sidebar below */}
+      </header>
+
+      {/* Mobile Slide-Over Sidebar Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation drawer"
+        >
           <div
+            className="fixed inset-0 bg-[#111110]/55 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside
             id="mobile-landing-menu"
-            className="border-t border-[#E7DED0] bg-[#FBF6ED] px-4 py-4 md:hidden"
+            className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col justify-between border-l border-[#E7DED0] bg-[#FBF6ED] p-6 shadow-2xl"
           >
-            <nav
-              aria-label="Mobile"
-              className="flex flex-col space-y-2 text-sm font-semibold text-[#111110]"
-            >
-              <a
-                href="#lineup"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
+            <div>
+              <div className="flex items-center justify-between border-b border-[#E7DED0] pb-4">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FF4D00] text-white">
+                    <Ticket className="h-4 w-4" />
+                  </span>
+                  <span className="font-archivo text-base text-[#111110]">
+                    EventBook
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD5C5] bg-white text-[#111110] hover:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <nav
+                aria-label="Mobile"
+                className="mt-6 flex flex-col space-y-1.5 text-sm font-semibold text-[#111110]"
               >
-                Lineup
-              </a>
-              <a
-                href="#categories"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
-              >
-                Categories
-              </a>
-              <a
-                href="#about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
-              >
-                How it works
-              </a>
+                <a
+                  href="#lineup"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors hover:bg-[#FCECE3]"
+                >
+                  <span>Lineup</span>
+                  <ArrowRight className="h-4 w-4 text-[#6F6A61]" />
+                </a>
+                <a
+                  href="#categories"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors hover:bg-[#FCECE3]"
+                >
+                  <span>Categories</span>
+                  <ArrowRight className="h-4 w-4 text-[#6F6A61]" />
+                </a>
+                <a
+                  href="#about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors hover:bg-[#FCECE3]"
+                >
+                  <span>How it works</span>
+                  <ArrowRight className="h-4 w-4 text-[#6F6A61]" />
+                </a>
+              </nav>
+            </div>
+
+            <div className="space-y-2.5 border-t border-[#E7DED0] pt-5">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenAuth('login');
                 }}
-                className="rounded-lg px-3 py-2 text-left text-[#FF4D00] hover:bg-[#F3EBDD]"
+                className="w-full rounded-xl border border-[#DFD5C5] bg-white py-2.5 text-sm font-semibold text-[#111110] transition-colors hover:border-[#111110]"
               >
                 Log in
               </button>
-            </nav>
-          </div>
-        )}
-      </header>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAuth('register');
+                }}
+                className="w-full rounded-xl bg-[#FF4D00] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#E04300]"
+              >
+                Get tickets
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* Hero + Overlapping Search Panel */}
       <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-7 lg:px-8">
