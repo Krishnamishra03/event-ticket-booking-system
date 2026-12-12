@@ -148,36 +148,48 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
       </div>
 
       {/* KPI Summary Row */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Total Events
-          </p>
-          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+      <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-4">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              Total Events
+            </p>
+            <span className="h-2 w-2 rounded-full bg-[#111827]" />
+          </div>
+          <p className="font-display mt-2 text-2xl font-extrabold tabular-nums text-[#111827] sm:text-3xl">
             {events.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Upcoming
-          </p>
-          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              Upcoming
+            </p>
+            <span className="h-2 w-2 rounded-full bg-[#374151]" />
+          </div>
+          <p className="font-display mt-2 text-2xl font-extrabold tabular-nums text-[#111827] sm:text-3xl">
             {upcomingCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Available Seats
-          </p>
-          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              Available Seats
+            </p>
+            <span className="h-2 w-2 rounded-full bg-[#6B7280]" />
+          </div>
+          <p className="font-display mt-2 text-2xl font-extrabold tabular-nums text-[#111827] sm:text-3xl">
             {totalSeats}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
-            Avg Ticket Price
-          </p>
-          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+              Avg Ticket Price
+            </p>
+            <span className="h-2 w-2 rounded-full bg-[#111827]" />
+          </div>
+          <p className="font-display mt-2 text-2xl font-extrabold tabular-nums text-[#111827] sm:text-3xl">
             ${avgPrice.toFixed(2)}
           </p>
         </div>
