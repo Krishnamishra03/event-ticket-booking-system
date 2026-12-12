@@ -1,6 +1,6 @@
 # EventBook — Event Ticket Booking System
 
-A full-stack **Event Ticket Booking System** built with **Test-Driven Development (TDD)**, clean SOLID architecture, a file-backed **SQLite** database, **JWT authentication**, and a **React + Tailwind CSS** single-page application styled with a minimal slate-neutral palette.
+A full-stack **Event Ticket Booking System** built with **Test-Driven Development (TDD)**, clean SOLID architecture, a file-backed **SQLite** database, **JWT authentication**, and a **React + Tailwind CSS** single-page application.
 
 ---
 
@@ -17,17 +17,12 @@ A full-stack **Event Ticket Booking System** built with **Test-Driven Developmen
   - Enforces whole-number ticket counts (`>= 1` and `<= seatsAvailable`), blocks booking past events, records `totalPrice` at booking time, prevents cancelling other users' bookings (`403`), and prevents double cancellation (`400`).
 
 ### Frontend SPA (`frontend/`)
-- **Slate-Neutral Design System**:
-  - Primary Ink / Actions: `#111827`
-  - Secondary Dark / Hover: `#374151`
-  - Muted Metadata: `#6B7280`
-  - Input Borders / Dividers: `#D1D5DB`
-  - Card Borders / Pills: `#E5E7EB`
-  - Page Canvas: `#F9FAFB`
+- **Design System**: Warm ivory canvas (`#FBF6ED`), near-black typography (`#111110`), vivid orange accents (`#FF4D00`), and soft peach highlights (`#FCECE3`), pairing `Archivo Black` display headings with `Inter` body text.
 - **Views**:
-  - **Sign In / Register** with quick Demo User & Demo Admin fills.
-  - **Upcoming Events** with multi-filter search bar and interactive booking modal (auto-disables **Book** when sold out or started).
-  - **My Bookings** with live ticket status and one-click cancellation before event start.
+  - **Landing Page** with concert hero banner, overlapping search bar, category-filtered `"On sale now"` photo lineup, benefits strip, and mobile slide-over sidebar drawer.
+  - **Sign In / Register** split layout with password visibility toggle and one-click Demo User & Demo Admin fills.
+  - **Events Dashboard** with concert photo banner, live stats, search & price/date filters, category chips, photo event cards, and interactive booking modal.
+  - **My Bookings** with ticket-pass cards and one-click cancellation before event start.
   - **Admin Studio** for creating, editing, deleting events, and adding seats.
 
 ---
@@ -93,21 +88,27 @@ See [TEST_REPORT.md](./TEST_REPORT.md) for the full test suite and coverage brea
 
 ## Screenshots
 
-### Admin Studio & Slate-Neutral UI
-![Admin Studio](./screenshots/admin-studio.png)
+### Landing Page
+![Landing Page](./screenshots/landing-page.png)
+
+### Events Dashboard
+![Events Dashboard](./screenshots/events-dashboard.png)
+
+### Sign In / Register
+![Auth View](./screenshots/auth-view.png)
 
 ---
 
 ## My AI Usage
 
 ### AI Tools Used
-- **Antigravity (Google DeepMind Agentic IDE)** — used as an AI pair programmer throughout design, TDD implementation, frontend styling, and browser verification.
+- **Antigravity (Google DeepMind Agentic IDE)** — used as an AI pair programmer throughout architecture design, TDD implementation, UI/UX design, image asset generation, and browser verification.
 
 ### How I Used AI
 - **Architecture & Planning**: Collaborated with Antigravity to structure the backend into clean SOLID layers (`routes`, `controllers`, `services`, `repositories`, `db`) and design the SQLite schema with foreign-key constraints and atomic transactions.
 - **Test-Driven Development (Red-Green-Refactor)**: Followed a strict TDD workflow where Vitest + Supertest integration tests were written and verified failing (`RED`) before implementing each backend module (`GREEN`), committed step-by-step with `Co-authored-by` trailers.
-- **Frontend Implementation**: Used Antigravity to scaffold the React + TypeScript + Tailwind CSS SPA strictly adhering to the 6-color slate palette (`#111827` to `#F9FAFB`) from the reference design.
-- **End-to-End Verification**: Ran automated backend coverage checks and verified the live full-stack UI (login, ticket booking, seat decrement, My Bookings, and Admin Studio) in an automated browser session.
+- **Frontend Implementation**: Used Antigravity to build the React + TypeScript + Tailwind CSS SPA, including the Landing Page, split-screen AuthView, Events Dashboard, My Bookings, and Admin Studio, plus mobile/tablet/desktop responsive layouts.
+- **End-to-End Verification**: Ran automated backend coverage checks and verified live browser flows (landing page search/filters, sign in/register, booking tickets, seat decrement, My Bookings, Admin Studio, and mobile drawer) across desktop, tablet, and mobile viewports.
 
 ### Reflection on AI Impact
-Using an AI coding assistant accelerated boilerplate setup and helped catch subtle edge cases early (such as route ordering for `/api/events/search` before `/:id`, atomic SQLite transactions for concurrent seat updates, and strict integer ticket validation). Maintaining a strict Red-Green-Refactor commit discipline ensured every AI-assisted implementation was verified against clear specifications before moving forward.
+Using an AI coding assistant accelerated boilerplate setup and helped catch subtle edge cases early (such as route ordering for `/api/events/search` before `/:id`, atomic SQLite transactions for concurrent seat updates, strict integer ticket validation, and modal margin alignment). Maintaining a strict Red-Green-Refactor commit discipline ensured every AI-assisted implementation was verified against clear specifications before moving forward.
