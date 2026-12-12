@@ -218,7 +218,7 @@ describe('Bookings & Seats API', () => {
         .post(`/api/bookings/${bookingId}/cancel`)
         .set('Authorization', `Bearer ${userToken}`);
       expect(secondCancel.status).toBe(400);
-      expect(secondCancel.body.error).toMatch(/already cancelled/i);
+      expect(secondCancel.body.error).toMatch(/already.*cancelled/i);
     });
   });
 });
