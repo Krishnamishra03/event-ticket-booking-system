@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, Ticket, User as UserIcon } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Ticket,
+  User as UserIcon
+} from 'lucide-react';
 import { api } from '../api/client';
 import type { User } from '../types';
 
@@ -18,6 +28,7 @@ export function AuthView({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -51,121 +62,122 @@ export function AuthView({
   };
 
   return (
-    <div className="grid min-h-screen bg-[#F9FAFB] lg:grid-cols-2">
-      {/* Left Architectural Showcase Panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-[#111827] p-12 text-white lg:flex">
-        <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#374151]/40 blur-3xl" />
+    <div className="grid min-h-screen bg-[#FBF6ED] text-[#111110] lg:grid-cols-2">
+      {/* Left Rounded Concert Photo Panel (Desktop) */}
+      <div className="hidden p-5 lg:flex lg:p-7">
+        <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#111110] p-10 text-white shadow-md">
+          <img
+            src="/images/auth-concert.jpg"
+            alt="Concert audience facing stage with warm orange spotlights"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/95 via-[#111110]/60 to-[#111110]/45" />
 
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#111827] shadow-sm">
-            <Ticket className="h-6 w-6" />
-          </div>
-          <div>
-            <span className="font-display text-xl font-bold tracking-tight">
+          {/* Top Brand */}
+          <div className="relative z-10 flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF4D00] text-white shadow-sm">
+              <Ticket className="h-5 w-5" />
+            </span>
+            <span className="font-archivo text-xl tracking-tight text-white">
               EventBook
             </span>
-            <p className="text-xs uppercase tracking-widest text-[#D1D5DB]">
-              Ticketing Platform
+          </div>
+
+          {/* Lower Half Copy */}
+          <div className="relative z-10 max-w-md space-y-5">
+            <h1 className="font-archivo text-4xl leading-[1.08] tracking-tight text-white">
+              Your next live{' '}
+              <span className="block italic text-[#FF4D00]">show awaits.</span>
+            </h1>
+
+            <p className="text-base leading-relaxed text-[#F5EFE6]">
+              Discover events, book seats, and manage your tickets in one place.
             </p>
+
+            <ul className="space-y-2.5 pt-1 text-sm font-medium text-white">
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF4D00]" />
+                <span>Live seat availability</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF4D00]" />
+                <span>Instant booking confirmation.</span>
+              </li>
+            </ul>
           </div>
-        </div>
-
-        <div className="relative z-10 max-w-md space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#374151] bg-[#374151]/40 px-3.5 py-1.5 text-xs font-medium text-[#E5E7EB]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Instant seat reservation &amp; live inventory</span>
-          </div>
-
-          <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight">
-            Seamless access to concerts, summits &amp; live theatre.
-          </h1>
-          <p className="text-base leading-relaxed text-[#D1D5DB]">
-            Reserve verified seats in seconds with atomic inventory guarantees,
-            real-time pricing, and effortless self-service cancellations.
-          </p>
-
-          <div className="space-y-3 pt-2 text-sm text-[#E5E7EB]">
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-4 w-4 text-[#D1D5DB]" />
-              <span>Real-time seat availability with instant confirmation</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <CheckCircle2 className="h-4 w-4 text-[#D1D5DB]" />
-              <span>Filter by venue, category, date range, and budget</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="h-4 w-4 text-[#D1D5DB]" />
-              <span>Dedicated Admin Studio for event &amp; capacity control</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 flex items-center justify-between border-t border-[#374151] pt-6 text-xs text-[#6B7280]">
-          <span>EventBook · Curated Live Access</span>
-          <span className="text-[#D1D5DB]">Instant Passes</span>
         </div>
       </div>
 
-      {/* Right Auth Form Panel */}
-      <div className="flex flex-col items-center justify-center px-4 py-12 sm:px-8">
+      {/* Right Authentication Form Panel */}
+      <div className="flex flex-col items-center justify-center px-4 py-8 sm:px-8 lg:py-12">
         <div className="w-full max-w-md">
+          {/* Compact Brand Header on Smaller Screens */}
+          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF4D00] text-white shadow-xs">
+              <Ticket className="h-5 w-5" />
+            </span>
+            <span className="font-archivo text-lg tracking-tight text-[#111110]">
+              EventBook
+            </span>
+          </div>
+
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] transition-colors hover:text-[#111827]"
+              className="mb-4 inline-flex items-center gap-1.5 rounded-lg py-1 text-xs font-semibold text-[#6F6A61] transition-colors hover:text-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Home</span>
+              <span>Back to home</span>
             </button>
           )}
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111827] text-white">
-              <Ticket className="h-5 w-5" />
-            </div>
-            <span className="font-display text-xl font-bold text-[#111827]">
-              EventBook
-            </span>
-          </div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-sm">
+          <div className="rounded-3xl border border-[#E7DED0] bg-white p-6 shadow-sm sm:p-8">
             <div className="mb-6">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[#111827]">
+              <h2 className="font-archivo text-2xl tracking-tight text-[#111110]">
                 {mode === 'login' ? 'Welcome back' : 'Create your account'}
               </h2>
-              <p className="mt-1 text-sm text-[#6B7280]">
+              <p className="mt-1.5 text-sm text-[#6F6A61]">
                 {mode === 'login'
-                  ? 'Sign in to explore upcoming events and manage bookings.'
+                  ? 'Sign in to explore events and manage your bookings.'
                   : 'Register as an attendee to start booking tickets.'}
               </p>
             </div>
 
-            <div className="mb-6 grid grid-cols-2 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-1">
+            {/* Sign in / Register Switch with Soft Peach Active State */}
+            <div
+              role="tablist"
+              aria-label="Authentication mode"
+              className="mb-6 grid grid-cols-2 rounded-xl border border-[#E7DED0] bg-[#FBF6ED] p-1"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === 'login'}
                 onClick={() => {
                   setMode('login');
                   setError('');
                 }}
-                className={`rounded-lg py-2 text-sm font-medium transition-all ${
+                className={`rounded-lg py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] ${
                   mode === 'login'
-                    ? 'bg-[#111827] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#111827]'
+                    ? 'bg-[#FCECE3] text-[#111110] shadow-xs ring-1 ring-[#FF4D00]/25'
+                    : 'text-[#6F6A61] hover:text-[#111110]'
                 }`}
               >
-                Sign In
+                Sign in
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === 'register'}
                 onClick={() => {
                   setMode('register');
                   setError('');
                 }}
-                className={`rounded-lg py-2 text-sm font-medium transition-all ${
+                className={`rounded-lg py-2 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] ${
                   mode === 'register'
-                    ? 'bg-[#111827] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#111827]'
+                    ? 'bg-[#FCECE3] text-[#111110] shadow-xs ring-1 ring-[#FF4D00]/25'
+                    : 'text-[#6F6A61] hover:text-[#111110]'
                 }`}
               >
                 Register
@@ -173,7 +185,10 @@ export function AuthView({
             </div>
 
             {error && (
-              <div className="mb-4 rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-4 py-3 text-sm font-medium text-[#111827]">
+              <div
+                role="alert"
+                className="mb-4 rounded-xl border border-[#FF4D00]/40 bg-[#FCECE3] px-4 py-3 text-sm font-medium text-[#111110]"
+              >
                 {error}
               </div>
             )}
@@ -181,90 +196,115 @@ export function AuthView({
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === 'register' && (
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
-                    Full Name
+                  <label
+                    htmlFor="auth-name"
+                    className="mb-1.5 block text-xs font-semibold text-[#111110]"
+                  >
+                    Full name
                   </label>
                   <div className="relative">
-                    <UserIcon className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6B7280]" />
+                    <UserIcon className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6F6A61]" />
                     <input
+                      id="auth-name"
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Krishna Mishra"
-                      className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] py-2.5 pl-10 pr-3.5 text-sm text-[#111827] placeholder-[#6B7280] transition-colors focus:border-[#111827] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/50 py-2.5 pl-10 pr-3.5 text-sm text-[#111110] placeholder-[#6F6A61] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
-                  Email Address
+                <label
+                  htmlFor="auth-email"
+                  className="mb-1.5 block text-xs font-semibold text-[#111110]"
+                >
+                  Email address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6B7280]" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6F6A61]" />
                   <input
+                    id="auth-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] py-2.5 pl-10 pr-3.5 text-sm text-[#111827] placeholder-[#6B7280] transition-colors focus:border-[#111827] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/50 py-2.5 pl-10 pr-3.5 text-sm text-[#111110] placeholder-[#6F6A61] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
+                <label
+                  htmlFor="auth-password"
+                  className="mb-1.5 block text-xs font-semibold text-[#111110]"
+                >
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6B7280]" />
+                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6F6A61]" />
                   <input
-                    type="password"
+                    id="auth-password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] py-2.5 pl-10 pr-3.5 text-sm text-[#111827] placeholder-[#6B7280] transition-colors focus:border-[#111827] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/50 py-2.5 pl-10 pr-10 text-sm text-[#111110] placeholder-[#6F6A61] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
                   />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute right-2.5 top-2 rounded-lg p-1 text-[#6F6A61] transition-colors hover:text-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#111827] py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#374151] disabled:cursor-not-allowed disabled:bg-[#D1D5DB] disabled:text-[#6B7280]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF4D00] py-3 text-sm font-bold text-[#111110] shadow-xs transition-colors hover:bg-[#E04300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111110] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[#DFD5C5] disabled:text-[#6F6A61]"
               >
                 <span>
                   {loading
                     ? 'Please wait...'
                     : mode === 'login'
-                    ? 'Sign In'
-                    : 'Create Account'}
+                    ? 'Sign in'
+                    : 'Create account'}
                 </span>
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
 
-            <div className="mt-6 border-t border-[#E5E7EB] pt-5">
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
-                One-Click Demo Credentials
+            {/* Try a demo */}
+            <div className="mt-6 border-t border-[#EFE7DA] pt-5">
+              <p className="mb-3 text-xs font-semibold text-[#6F6A61]">
+                Try a demo
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => fillDemo('user')}
-                  className="rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2.5 text-xs font-semibold text-[#374151] transition-all hover:border-[#111827] hover:bg-white hover:text-[#111827]"
+                  className="rounded-xl border border-[#DFD5C5] bg-white px-3 py-2.5 text-xs font-semibold text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#FBF6ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
                 >
                   Demo User
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('admin')}
-                  className="rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2.5 text-xs font-semibold text-[#374151] transition-all hover:border-[#111827] hover:bg-white hover:text-[#111827]"
+                  className="rounded-xl border border-[#DFD5C5] bg-white px-3 py-2.5 text-xs font-semibold text-[#111110] transition-colors hover:border-[#111110] hover:bg-[#FBF6ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
                 >
                   Demo Admin
                 </button>
