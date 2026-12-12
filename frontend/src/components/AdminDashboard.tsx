@@ -127,10 +127,19 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
     }
   };
 
+  const totalSeats = events.reduce((s, e) => s + e.seatsAvailable, 0);
+  const upcomingCount = events.filter(
+    (e) => new Date(e.dateTime).getTime() > Date.now()
+  ).length;
+  const avgPrice =
+    events.length > 0
+      ? events.reduce((s, e) => s + e.ticketPrice, 0) / events.length
+      : 0;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
           Admin Studio
         </h1>
         <p className="mt-1 text-sm text-[#6B7280]">
@@ -138,13 +147,49 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
         </p>
       </div>
 
+      {/* KPI Summary Row */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            Total Events
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+            {events.length}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            Upcoming
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+            {upcomingCount}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            Available Seats
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+            {totalSeats}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            Avg Ticket Price
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold tabular-nums text-[#111827]">
+            ${avgPrice.toFixed(2)}
+          </p>
+        </div>
+      </div>
+
       {notice && (
-        <div className="rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-sm font-medium text-[#111827]">
+        <div className="rounded-xl border border-[#111827]/15 bg-white px-4 py-3 text-sm font-medium text-[#111827] shadow-sm">
           {notice}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#111827]">
+        <div className="rounded-xl border border-[#D1D5DB] bg-white px-4 py-3 text-sm font-medium text-[#111827]">
           {error}
         </div>
       )}
@@ -154,8 +199,8 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
         onSubmit={handleSubmit}
         className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm"
       >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-[#111827]">
+        <div className="mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-4">
+          <h2 className="font-display text-base font-bold text-[#111827]">
             {editingId !== null ? 'Edit Event' : 'Create New Event'}
           </h2>
           {editingId !== null && (
@@ -165,7 +210,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                 setEditingId(null);
                 setForm(emptyForm);
               }}
-              className="text-xs font-medium text-[#6B7280] hover:text-[#111827]"
+              className="text-xs font-semibold text-[#6B7280] hover:text-[#111827]"
             >
               Cancel Edit
             </button>
@@ -174,7 +219,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#374151]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
               Event Code
             </label>
             <input
@@ -183,12 +228,12 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
               value={form.eventCode}
               onChange={(e) => setForm({ ...form, eventCode: e.target.value })}
               placeholder="EVT-501"
-              className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#374151]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
               Event Name
             </label>
             <input
@@ -197,12 +242,12 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Summer Jazz Festival"
-              className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#374151]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
               Venue
             </label>
             <input
@@ -211,18 +256,18 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
               value={form.venue}
               onChange={(e) => setForm({ ...form, venue: e.target.value })}
               placeholder="Grand Concert Hall"
-              className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#374151]">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
               Category
             </label>
             <select
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
             >
               <option value="concert">Concert</option>
               <option value="conference">Conference</option>
@@ -232,21 +277,21 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#374151]">
-              Date & Time
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
+              Date &amp; Time
             </label>
             <input
               type="datetime-local"
               required
               value={form.dateTime}
               onChange={(e) => setForm({ ...form, dateTime: e.target.value })}
-              className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                 Price ($)
               </label>
               <input
@@ -259,11 +304,11 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                   setForm({ ...form, ticketPrice: e.target.value })
                 }
                 placeholder="75"
-                className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                 Seats
               </label>
               <input
@@ -276,7 +321,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                   setForm({ ...form, seatsAvailable: e.target.value })
                 }
                 placeholder="100"
-                className="w-full rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -286,7 +331,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#374151] disabled:bg-[#D1D5DB]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#374151] disabled:bg-[#D1D5DB]"
           >
             <Plus className="h-4 w-4" />
             <span>
@@ -303,7 +348,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
       {/* Events Inventory Table */}
       <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
         <div className="border-b border-[#E5E7EB] px-6 py-4">
-          <h2 className="text-base font-semibold text-[#111827]">
+          <h2 className="font-display text-base font-bold text-[#111827]">
             All Events ({events.length})
           </h2>
         </div>
@@ -313,38 +358,40 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs uppercase text-[#6B7280]">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                 <tr>
-                  <th className="px-6 py-3 font-medium">Code</th>
-                  <th className="px-6 py-3 font-medium">Event</th>
-                  <th className="px-6 py-3 font-medium">Date</th>
-                  <th className="px-6 py-3 font-medium">Price</th>
-                  <th className="px-6 py-3 font-medium">Seats</th>
-                  <th className="px-6 py-3 text-right font-medium">Actions</th>
+                  <th className="px-6 py-3.5">Code</th>
+                  <th className="px-6 py-3.5">Event</th>
+                  <th className="px-6 py-3.5">Date</th>
+                  <th className="px-6 py-3.5">Price</th>
+                  <th className="px-6 py-3.5">Seats</th>
+                  <th className="px-6 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E7EB]">
                 {events.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-[#F9FAFB]">
-                    <td className="px-6 py-3.5 font-mono text-xs text-[#6B7280]">
+                  <tr key={ev.id} className="transition-colors hover:bg-[#F9FAFB]">
+                    <td className="px-6 py-4 font-mono text-xs text-[#6B7280]">
                       {ev.eventCode}
                     </td>
-                    <td className="px-6 py-3.5">
-                      <p className="font-medium text-[#111827]">{ev.name}</p>
+                    <td className="px-6 py-4">
+                      <p className="font-semibold text-[#111827]">{ev.name}</p>
                       <p className="text-xs text-[#6B7280]">
                         {ev.venue} · <span className="capitalize">{ev.category}</span>
                       </p>
                     </td>
-                    <td className="px-6 py-3.5 text-[#374151]">
+                    <td className="px-6 py-4 tabular-nums text-[#374151]">
                       {new Date(ev.dateTime).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-3.5 font-medium text-[#111827]">
+                    <td className="px-6 py-4 font-semibold tabular-nums text-[#111827]">
                       ${ev.ticketPrice.toFixed(2)}
                     </td>
-                    <td className="px-6 py-3.5 text-[#374151]">
-                      {ev.seatsAvailable}
+                    <td className="px-6 py-4">
+                      <span className="inline-flex rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#374151]">
+                        {ev.seatsAvailable}
+                      </span>
                     </td>
-                    <td className="px-6 py-3.5">
+                    <td className="px-6 py-4">
                       <div className="flex justify-end gap-2">
                         <button
                           type="button"
@@ -353,7 +400,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                             setSeatsToAdd(20);
                           }}
                           title="Add seats"
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#374151] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#D1D5DB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827]"
                         >
                           <PlusCircle className="h-3.5 w-3.5" />
                           Seats
@@ -362,7 +409,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                           type="button"
                           onClick={() => startEdit(ev)}
                           title="Edit event"
-                          className="rounded-lg border border-[#D1D5DB] bg-white p-1.5 text-[#374151] hover:bg-[#F9FAFB] hover:text-[#111827]"
+                          className="rounded-lg border border-[#D1D5DB] bg-white p-1.5 text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>
@@ -370,7 +417,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                           type="button"
                           onClick={() => handleDelete(ev.id)}
                           title="Delete event"
-                          className="rounded-lg border border-[#D1D5DB] bg-white p-1.5 text-[#374151] hover:bg-[#111827] hover:text-white"
+                          className="rounded-lg border border-[#D1D5DB] bg-white p-1.5 text-[#374151] transition-colors hover:border-[#111827] hover:bg-[#111827] hover:text-white"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -386,21 +433,23 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
 
       {/* Add Seats Modal */}
       {seatTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/50 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#111827]">Add Seats</h3>
+              <h3 className="font-display text-lg font-bold text-[#111827]">
+                Add Seats
+              </h3>
               <button
                 type="button"
                 onClick={() => setSeatTarget(null)}
-                className="text-[#6B7280] hover:text-[#111827]"
+                className="rounded-lg p-1 text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#111827]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <p className="mt-1 text-sm text-[#6B7280]">{seatTarget.name}</p>
-            <div className="mt-4">
-              <label className="mb-1.5 block text-sm font-medium text-[#374151]">
+            <div className="mt-5">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#374151]">
                 Seats to Add
               </label>
               <input
@@ -410,21 +459,21 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
                 onChange={(e) =>
                   setSeatsToAdd(Math.max(1, Number(e.target.value) || 1))
                 }
-                className="w-full rounded-lg border border-[#D1D5DB] bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#111827] focus:outline-none"
+                className="w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 text-sm font-semibold text-[#111827] focus:border-[#111827] focus:bg-white focus:outline-none"
               />
             </div>
             <div className="mt-5 flex gap-3">
               <button
                 type="button"
                 onClick={() => setSeatTarget(null)}
-                className="flex-1 rounded-lg border border-[#D1D5DB] bg-white py-2 text-sm font-medium text-[#374151]"
+                className="flex-1 rounded-xl border border-[#D1D5DB] bg-white py-2.5 text-sm font-semibold text-[#374151] hover:bg-[#F9FAFB]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleAddSeats}
-                className="flex-1 rounded-lg bg-[#111827] py-2 text-sm font-semibold text-white hover:bg-[#374151]"
+                className="flex-1 rounded-xl bg-[#111827] py-2.5 text-sm font-semibold text-white hover:bg-[#374151]"
               >
                 Add Seats
               </button>
