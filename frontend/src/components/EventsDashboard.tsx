@@ -521,7 +521,7 @@ export function EventsDashboard({ token, onBooked }: EventsDashboardProps) {
 
       {/* Booking Modal with Stepper */}
       {selectedEvent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 !mt-0 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>

@@ -503,7 +503,7 @@ export function AdminDashboard({ token }: AdminDashboardProps) {
 
       {/* Add Seats Modal */}
       {seatTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 !mt-0 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-sm rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-[#111827]">
