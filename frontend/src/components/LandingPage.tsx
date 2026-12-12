@@ -1,374 +1,612 @@
-import { ArrowRight, ArrowUpRight, MapPin, Ticket } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  MapPin,
+  Menu,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Ticket,
+  X
+} from 'lucide-react';
 
 interface LandingPageProps {
   onOpenAuth: (mode: 'login' | 'register') => void;
 }
 
-const LINEUP = [
+interface LineupEvent {
+  code: string;
+  day: string;
+  month: string;
+  isoDate: string;
+  title: string;
+  venue: string;
+  city: string;
+  category: 'Concerts' | 'Theatre' | 'Conferences' | 'Sports';
+  time: string;
+  seatsLeft: number;
+  price: string;
+  image: string;
+}
+
+const LINEUP: LineupEvent[] = [
   {
+    code: 'CON-2026',
     day: '19',
     month: 'DEC',
-    code: 'CON-2026',
+    isoDate: '2026-12-19',
     title: 'Midnight Symphony Orchestra',
     venue: 'Grand Philharmonic Hall, Mumbai',
-    category: 'Concert',
+    city: 'Mumbai',
+    category: 'Concerts',
     time: '11:30 AM',
-    seats: '118 left',
-    price: '$75'
+    seatsLeft: 118,
+    price: '$75',
+    image: '/images/event-orchestra.jpg'
   },
   {
+    code: 'THT-310',
     day: '22',
     month: 'DEC',
-    code: 'THT-310',
+    isoDate: '2026-12-22',
     title: 'The Glass Menagerie: Revival',
     venue: 'Prithvi Royal Theatre',
+    city: 'Mumbai',
     category: 'Theatre',
     time: '07:00 PM',
-    seats: '80 left',
-    price: '$45'
+    seatsLeft: 80,
+    price: '$45',
+    image: '/images/event-theatre.jpg'
   },
   {
+    code: 'TECH-404',
     day: '26',
     month: 'DEC',
-    code: 'TECH-404',
+    isoDate: '2026-12-26',
     title: 'Cloud & AI Architecture Summit',
     venue: 'Bengaluru International Convention Centre',
-    category: 'Conference',
+    city: 'Bengaluru',
+    category: 'Conferences',
     time: '10:00 AM',
-    seats: '250 left',
-    price: '$149'
+    seatsLeft: 250,
+    price: '$149',
+    image: '/images/event-conference.jpg'
   },
   {
+    code: 'SPT-880',
     day: '02',
     month: 'JAN',
-    code: 'SPT-880',
+    isoDate: '2027-01-02',
     title: 'Premier City Derby Finals',
     venue: 'National Stadium Arena',
+    city: 'National Arena',
     category: 'Sports',
     time: '06:30 PM',
-    seats: '500 left',
-    price: '$60'
+    seatsLeft: 500,
+    price: '$60',
+    image: '/images/event-stadium.jpg'
   }
 ];
 
+const CATEGORY_TABS = [
+  'All events',
+  'Concerts',
+  'Theatre',
+  'Conferences',
+  'Sports'
+] as const;
+
+const CITIES = ['All cities', 'Mumbai', 'Bengaluru', 'National Arena'];
+
 export function LandingPage({ onOpenAuth }: LandingPageProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Local search & filter state
+  const [keyword, setKeyword] = useState('');
+  const [selectedCity, setSelectedCity] = useState('All cities');
+  const [selectedDate, setSelectedDate] = useState('');
+  const [activeCategory, setActiveCategory] =
+    useState<(typeof CATEGORY_TABS)[number]>('All events');
+
+  const filteredEvents = useMemo(() => {
+    const q = keyword.trim().toLowerCase();
+    return LINEUP.filter((ev) => {
+      if (activeCategory !== 'All events' && ev.category !== activeCategory) {
+        return false;
+      }
+      if (selectedCity !== 'All cities' && ev.city !== selectedCity) {
+        return false;
+      }
+      if (selectedDate && ev.isoDate !== selectedDate) {
+        return false;
+      }
+      if (q) {
+        const matchesTitle = ev.title.toLowerCase().includes(q);
+        const matchesVenue = ev.venue.toLowerCase().includes(q);
+        const matchesCode = ev.code.toLowerCase().includes(q);
+        if (!matchesTitle && !matchesVenue && !matchesCode) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [keyword, selectedCity, selectedDate, activeCategory]);
+
+  const hasActiveFilters =
+    keyword.trim() !== '' ||
+    selectedCity !== 'All cities' ||
+    selectedDate !== '' ||
+    activeCategory !== 'All events';
+
+  const resetFilters = () => {
+    setKeyword('');
+    setSelectedCity('All cities');
+    setSelectedDate('');
+    setActiveCategory('All events');
+  };
+
+  const scrollToLineup = () => {
+    const el = document.getElementById('lineup');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    scrollToLineup();
+  };
+
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827]">
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#F9FAFB]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#111827] text-white">
-              <Ticket className="h-4 w-4" />
-            </div>
-            <span className="font-display text-base font-bold tracking-tight text-[#111827] sm:text-lg">
+    <div className="min-h-screen bg-[#FBF6ED] text-[#111110]">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-[#E7DED0] bg-[#FBF6ED]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+          <a
+            href="#"
+            className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF4D00] text-white shadow-sm">
+              <Ticket className="h-5 w-5" />
+            </span>
+            <span className="font-archivo text-lg tracking-tight text-[#111110]">
               EventBook
             </span>
-          </div>
+          </a>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-[#6B7280] md:flex">
-            <a href="#lineup" className="transition-colors hover:text-[#111827]">
+          {/* Centered Desktop Nav */}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-8 text-sm font-medium text-[#4A4740] md:flex"
+          >
+            <a
+              href="#lineup"
+              className="rounded-md px-1 py-0.5 transition-colors hover:text-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            >
               Lineup
             </a>
-            <a href="#categories" className="transition-colors hover:text-[#111827]">
+            <a
+              href="#categories"
+              className="rounded-md px-1 py-0.5 transition-colors hover:text-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            >
               Categories
             </a>
-            <a href="#about" className="transition-colors hover:text-[#111827]">
+            <a
+              href="#about"
+              className="rounded-md px-1 py-0.5 transition-colors hover:text-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            >
               How it works
             </a>
           </nav>
 
+          {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="whitespace-nowrap px-3 py-2 text-xs font-semibold text-[#374151] transition-colors hover:text-[#111827] sm:text-sm"
+              className="hidden whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-[#111110] transition-colors hover:text-[#FF4D00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] sm:inline-flex"
             >
               Log in
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth('register')}
-              className="whitespace-nowrap rounded-lg bg-[#111827] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#374151] sm:px-4 sm:text-sm"
+              className="whitespace-nowrap rounded-xl bg-[#111110] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B2A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] sm:text-sm"
             >
               Get tickets
             </button>
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-landing-menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD5C5] bg-white text-[#111110] transition-colors hover:border-[#111110] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] md:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Accessible Mobile Menu */}
+        {mobileMenuOpen && (
+          <div
+            id="mobile-landing-menu"
+            className="border-t border-[#E7DED0] bg-[#FBF6ED] px-4 py-4 md:hidden"
+          >
+            <nav
+              aria-label="Mobile"
+              className="flex flex-col space-y-2 text-sm font-semibold text-[#111110]"
+            >
+              <a
+                href="#lineup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
+              >
+                Lineup
+              </a>
+              <a
+                href="#categories"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
+              >
+                Categories
+              </a>
+              <a
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-[#F3EBDD]"
+              >
+                How it works
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAuth('login');
+                }}
+                className="rounded-lg px-3 py-2 text-left text-[#FF4D00] hover:bg-[#F3EBDD]"
+              >
+                Log in
+              </button>
+            </nav>
+          </div>
+        )}
       </header>
 
-      {/* Editorial Hero */}
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-6 lg:col-span-7">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-[#6B7280]">
-              Box Office · Season 2026
-            </p>
+      {/* Hero + Overlapping Search Panel */}
+      <section className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 sm:pt-7 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[#111110] shadow-md">
+          <img
+            src="/images/hero-concert.jpg"
+            alt="Live concert performer illuminated by warm orange stage lighting"
+            className="h-[420px] w-full object-cover object-right sm:h-[460px] lg:h-[500px]"
+          />
+          {/* Dark readability gradient behind left-aligned text */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#111110]/95 via-[#111110]/70 to-[#111110]/15" />
 
-            <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#111827] sm:text-5xl lg:text-[3.5rem]">
-              Live shows, summits, and stadium nights. No queues.
-            </h1>
-
-            <p className="max-w-lg text-base leading-relaxed text-[#6B7280]">
-              Browse upcoming concerts, theatre revivals, conferences, and
-              matchdays. Pick your seats, pay the exact listed price, and keep
-              every pass in one place.
-            </p>
-
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={() => onOpenAuth('register')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#111827] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#374151]"
-              >
-                <span>Browse upcoming events</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenAuth('login')}
-                className="inline-flex items-center justify-center rounded-lg border border-[#D1D5DB] bg-white px-6 py-3 text-sm font-semibold text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827]"
-              >
-                Sign in to my passes
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Tactile Stacked Physical Ticket Visual */}
-          <div className="relative lg:col-span-5">
-            {/* Back Ghost Ticket */}
-            <div className="hidden rounded-2xl border border-[#D1D5DB] bg-[#E5E7EB]/70 p-6 sm:block sm:translate-x-3 sm:translate-y-3">
-              <div className="h-52" />
-            </div>
-
-            {/* Foreground Main Ticket */}
-            <div className="relative overflow-hidden rounded-2xl border border-[#111827] bg-[#111827] text-white shadow-xl sm:-mt-60">
-              <div className="p-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-mono text-xs tracking-wider text-[#D1D5DB]">
-                    ADMIT ONE · CON-2026
-                  </span>
-                  <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white">
-                    Concert
-                  </span>
-                </div>
-
-                <div className="py-6">
-                  <p className="text-xs font-medium text-[#D1D5DB]">
-                    DEC 19 · 11:30 AM
-                  </p>
-                  <h2 className="font-display mt-1.5 text-2xl font-bold leading-tight">
-                    Midnight Symphony Orchestra
-                  </h2>
-                  <p className="mt-2 flex items-center gap-1.5 text-xs text-[#D1D5DB]">
-                    <MapPin className="h-3.5 w-3.5" />
-                    Grand Philharmonic Hall, Mumbai
-                  </p>
-                </div>
-              </div>
-
-              {/* Ticket Perforation */}
-              <div className="relative flex items-center">
-                <div className="absolute -left-2.5 h-5 w-5 rounded-full bg-[#F9FAFB]" />
-                <div className="w-full border-t border-dashed border-white/25" />
-                <div className="absolute -right-2.5 h-5 w-5 rounded-full bg-[#F9FAFB]" />
-              </div>
-
-              <div className="flex items-center justify-between bg-[#374151]/35 px-6 py-4">
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#D1D5DB]">
-                    118 Seats Remaining
-                  </p>
-                  <p className="font-display text-xl font-bold tabular-nums">
-                    $75.00
-                  </p>
-                </div>
+          <div className="absolute inset-0 flex items-center">
+            <div className="max-w-xl px-6 pb-10 sm:px-12 sm:pb-14">
+              <h1 className="font-archivo text-4xl leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Find your next{' '}
+                <span className="block italic text-[#FF4D00]">live show.</span>
+              </h1>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F5EFE6] sm:text-base">
+                Concerts, theatre, sports and summits. All in one place.
+              </p>
+              <div className="mt-6">
                 <button
                   type="button"
-                  onClick={() => onOpenAuth('login')}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-[#111827] transition-colors hover:bg-[#E5E7EB]"
+                  onClick={scrollToLineup}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF4D00] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#E04300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111110]"
                 >
-                  <span>Book</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>Explore events</span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Light Search Panel across lower edge of Hero */}
+        <form
+          onSubmit={handleSearchSubmit}
+          aria-label="Search upcoming events"
+          className="relative z-20 mx-auto -mt-8 max-w-5xl rounded-2xl border border-[#E7DED0] bg-white p-3.5 shadow-lg sm:p-4"
+        >
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-12 md:items-center">
+            <div className="relative md:col-span-5">
+              <label htmlFor="landing-keyword" className="sr-only">
+                Search by event name or venue
+              </label>
+              <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6F6A61]" />
+              <input
+                id="landing-keyword"
+                type="text"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                placeholder="Search event, venue, or code..."
+                className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/60 py-2.5 pl-10 pr-3.5 text-sm text-[#111110] placeholder-[#6F6A61] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="relative md:col-span-3">
+              <label htmlFor="landing-city" className="sr-only">
+                City
+              </label>
+              <MapPin className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#6F6A61]" />
+              <select
+                id="landing-city"
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/60 py-2.5 pl-10 pr-3 text-sm text-[#111110] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
+              >
+                {CITIES.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="relative md:col-span-2">
+              <label htmlFor="landing-date" className="sr-only">
+                Date
+              </label>
+              <Calendar className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#6F6A61]" />
+              <input
+                id="landing-date"
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="w-full rounded-xl border border-[#E7DED0] bg-[#FBF6ED]/60 py-2.5 pl-9 pr-2.5 text-sm text-[#111110] transition-colors focus:border-[#FF4D00] focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div className="flex gap-2 md:col-span-2">
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-[#111110] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2B2A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+              >
+                Search
+              </button>
+            </div>
+          </div>
+        </form>
       </section>
 
-      {/* Hairline Lineup Schedule (Resident Advisor / Editorial Style) */}
-      <section id="lineup" className="border-t border-[#E5E7EB] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[#111827]">
-                On sale now
-              </h2>
-              <p className="mt-1 text-sm text-[#6B7280]">
-                Upcoming dates with live seat availability.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenAuth('login')}
-              className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-[#111827] hover:text-[#374151]"
-            >
-              <span>View full calendar</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+      {/* Event Lineup: On sale now */}
+      <section
+        id="lineup"
+        className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:px-8"
+      >
+        <div
+          id="categories"
+          className="mb-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end"
+        >
+          <div>
+            <h2 className="font-archivo text-2xl tracking-tight text-[#111110] sm:text-3xl">
+              On sale now
+            </h2>
+            <p className="mt-1 text-sm text-[#6F6A61]">
+              Pick a category or filter by city and date.
+            </p>
           </div>
 
-          <div className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
-            {LINEUP.map((ev) => (
-              <div
-                key={ev.code}
-                className="group flex flex-col justify-between gap-4 py-5 transition-colors hover:bg-[#F9FAFB] sm:flex-row sm:items-center sm:px-3"
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORY_TABS.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] ${
+                    active
+                      ? 'bg-[#111110] text-white'
+                      : 'border border-[#DFD5C5] bg-white text-[#4A4740] hover:border-[#111110] hover:text-[#111110]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 rounded-full border border-[#FF4D00]/40 bg-[#FCECE3] px-3.5 py-1.5 text-xs font-semibold text-[#C83D00] transition-colors hover:bg-[#FF4D00] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
               >
-                <div className="flex items-start gap-4 sm:items-center sm:gap-6">
-                  <div className="w-12 shrink-0 text-left sm:text-center">
-                    <p className="text-[10px] font-bold tracking-wider text-[#6B7280]">
-                      {ev.month}
-                    </p>
-                    <p className="font-display text-xl font-extrabold tabular-nums text-[#111827]">
-                      {ev.day}
-                    </p>
-                  </div>
+                <RotateCcw className="h-3 w-3" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        </div>
 
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-medium text-[#6B7280]">
-                        {ev.category}
+        {filteredEvents.length === 0 ? (
+          <div className="rounded-2xl border border-[#E7DED0] bg-white p-12 text-center shadow-sm">
+            <p className="font-archivo text-lg text-[#111110]">
+              No matching events found
+            </p>
+            <p className="mt-1.5 text-sm text-[#6F6A61]">
+              Try clearing your search keyword, city, date, or category filter.
+            </p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FF4D00] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#E04300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
+            >
+              <RotateCcw className="h-4 w-4" />
+              <span>Reset filters</span>
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {filteredEvents.map((ev) => {
+              const isSoldOut = ev.seatsLeft <= 0;
+              return (
+                <article
+                  key={ev.code}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E7DED0] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <div className="relative h-44 overflow-hidden bg-[#111110]">
+                    <img
+                      src={ev.image}
+                      alt={ev.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute left-3 top-3 rounded-xl bg-white/95 px-2.5 py-1 text-center leading-tight shadow-sm backdrop-blur-sm">
+                      <span className="block text-[10px] font-bold tracking-wider text-[#FF4D00]">
+                        {ev.month}
                       </span>
-                      <span className="text-[#D1D5DB]">·</span>
-                      <span className="font-mono text-[11px] text-[#6B7280]">
-                        {ev.code}
+                      <span className="font-archivo text-sm text-[#111110]">
+                        {ev.day}
                       </span>
                     </div>
-                    <h3 className="font-display mt-0.5 text-base font-bold text-[#111827] sm:text-lg">
+                    <span className="absolute right-3 top-3 rounded-full bg-[#111110]/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                      {ev.category}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="font-mono text-[11px] text-[#6F6A61]">
+                      {ev.code} · {ev.time}
+                    </p>
+                    <h3 className="font-archivo mt-1.5 text-base leading-snug text-[#111110]">
                       {ev.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#6B7280]">
-                      {ev.venue} · {ev.time}
+                    <p className="mt-1.5 flex items-start gap-1.5 text-xs text-[#6F6A61]">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4D00]" />
+                      <span>{ev.venue}</span>
                     </p>
-                  </div>
-                </div>
 
-                <div className="flex items-center justify-between gap-6 pl-16 sm:pl-0">
-                  <div className="text-left sm:text-right">
-                    <p className="font-display text-base font-bold tabular-nums text-[#111827]">
-                      {ev.price}
-                    </p>
-                    <p className="text-xs text-[#6B7280]">{ev.seats}</p>
-                  </div>
+                    <div className="mt-auto flex items-center justify-between border-t border-[#EFE7DA] pt-4">
+                      <div>
+                        <p className="font-archivo text-lg tabular-nums text-[#111110]">
+                          {ev.price}
+                        </p>
+                        <p className="text-[11px] font-medium text-[#6F6A61]">
+                          {isSoldOut ? 'Sold out' : `${ev.seatsLeft} left`}
+                        </p>
+                      </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenAuth('login')}
-                    className="rounded-lg border border-[#D1D5DB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] transition-colors group-hover:border-[#111827] group-hover:bg-[#111827] group-hover:text-white"
-                  >
-                    Select
-                  </button>
-                </div>
-              </div>
-            ))}
+                      <button
+                        type="button"
+                        disabled={isSoldOut}
+                        onClick={() => onOpenAuth('login')}
+                        className="rounded-xl bg-[#111110] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#FF4D00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00] disabled:cursor-not-allowed disabled:bg-[#DFD5C5] disabled:text-[#6F6A61]"
+                      >
+                        {isSoldOut ? 'Sold out' : 'Book'}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
+        )}
       </section>
 
-      {/* Categories Strip */}
-      <section id="categories" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[
-            { name: 'Concerts', count: 'Live music & symphonies' },
-            { name: 'Conferences', count: 'Summits & workshops' },
-            { name: 'Sports', count: 'Leagues & cup finals' },
-            { name: 'Theatre', count: 'Plays & stage revivals' }
-          ].map((cat) => (
-            <button
-              key={cat.name}
-              type="button"
-              onClick={() => onOpenAuth('login')}
-              className="group rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-colors hover:border-[#111827]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-base font-bold text-[#111827]">
-                  {cat.name}
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-[#6B7280] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#111827]" />
+      {/* Soft Peach Benefits Strip */}
+      <section id="about" className="border-y border-[#F2D9CB] bg-[#FCECE3]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#FF4D00] shadow-xs">
+                <CheckCircle2 className="h-5 w-5" />
               </div>
-              <p className="mt-1 text-xs text-[#6B7280]">{cat.count}</p>
-            </button>
-          ))}
-        </div>
-      </section>
+              <div>
+                <h3 className="font-archivo text-base text-[#111110]">
+                  Live seat availability
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4A4740]">
+                  Seat counts update the moment tickets are booked or cancelled,
+                  so you always see real inventory.
+                </p>
+              </div>
+            </div>
 
-      {/* Clean Editorial 3-Column Principles (No icon boxes, no AI fluff) */}
-      <section id="about" className="border-t border-[#E5E7EB] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-            <div>
-              <p className="font-mono text-xs text-[#6B7280]">01</p>
-              <h3 className="font-display mt-2 text-base font-bold text-[#111827]">
-                Exact seat inventory
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Every seat count is updated live at checkout. Sold-out events
-                close automatically so you never hit a dead end.
-              </p>
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#FF4D00] shadow-xs">
+                <Ticket className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-archivo text-base text-[#111110]">
+                  Clear pricing
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4A4740]">
+                  See the exact per-ticket price and calculated total before you
+                  confirm your reservation.
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="font-mono text-xs text-[#6B7280]">02</p>
-              <h3 className="font-display mt-2 text-base font-bold text-[#111827]">
-                Straightforward pricing
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Filter by venue, date, or ticket price up front. Your total is
-                calculated clearly before you confirm.
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-xs text-[#6B7280]">03</p>
-              <h3 className="font-display mt-2 text-base font-bold text-[#111827]">
-                Self-serve cancellations
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-                Need to back out before the event starts? Cancel directly from
-                your bookings list and your seats return immediately.
-              </p>
+
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#FF4D00] shadow-xs">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-archivo text-base text-[#111110]">
+                  Easy cancellations
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4A4740]">
+                  Cancel confirmed bookings directly from My Bookings anytime
+                  before the event starts.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Understated Footer */}
-      <footer className="border-t border-[#E5E7EB] bg-[#F9FAFB] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      {/* Compact Footer */}
+      <footer className="bg-[#FBF6ED] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#111827] text-white">
-              <Ticket className="h-3.5 w-3.5" />
-            </div>
-            <span className="font-display text-sm font-bold text-[#111827]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF4D00] text-white">
+              <Ticket className="h-4 w-4" />
+            </span>
+            <span className="font-archivo text-base text-[#111110]">
               EventBook
             </span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-[#6B7280]">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#4A4740]"
+          >
+            <a href="#lineup" className="hover:text-[#111110]">
+              Lineup
+            </a>
+            <a href="#categories" className="hover:text-[#111110]">
+              Categories
+            </a>
+            <a href="#about" className="hover:text-[#111110]">
+              How it works
+            </a>
             <button
               type="button"
               onClick={() => onOpenAuth('login')}
-              className="hover:text-[#111827]"
+              className="hover:text-[#111110]"
             >
               Log in
             </button>
             <button
               type="button"
               onClick={() => onOpenAuth('register')}
-              className="hover:text-[#111827]"
+              className="font-semibold text-[#FF4D00] hover:text-[#E04300]"
             >
-              Create account
+              Get tickets
             </button>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>

@@ -16,6 +16,10 @@
   .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
+
+  .font-archivo {
+    font-family: 'Archivo Black', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
 }
 
 .bg-dot-grid {
