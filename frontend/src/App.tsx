@@ -61,7 +61,7 @@ export function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9FAFB] text-[#111827]">
+    <div className="flex min-h-screen flex-col bg-[#FBF6ED] text-[#111110]">
       <Navbar
         user={user}
         activeTab={activeTab}
@@ -79,10 +79,10 @@ export function App() {
         )}
       </main>
 
-      <footer className="hidden border-t border-[#E5E7EB] bg-white py-5 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-xs text-[#6B7280] lg:px-8">
+      <footer className="hidden border-t border-[#E7DED0] bg-[#FBF6ED] py-5 md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-xs text-[#6F6A61] lg:px-8">
           <span>EventBook · Curated Live Access</span>
-          <span className="font-mono">SQLite · JWT · React</span>
+          <span>Concerts · Theatre · Sports · Conferences</span>
         </div>
       </footer>
     </div>
