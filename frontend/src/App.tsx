@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LandingPage } from './components/LandingPage';
 import { AuthView } from './components/AuthView';
 import { Navbar, type ActiveTab } from './components/Navbar';
 import { EventsDashboard } from './components/EventsDashboard';
@@ -18,12 +19,15 @@ export function App() {
     return raw ? (JSON.parse(raw) as User) : null;
   });
   const [activeTab, setActiveTab] = useState<ActiveTab>('events');
+  const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
 
   const handleAuthSuccess = (newToken: string, newUser: User) => {
     localStorage.setItem(TOKEN_KEY, newToken);
     localStorage.setItem(USER_KEY, JSON.stringify(newUser));
     setToken(newToken);
     setUser(newUser);
+    setShowAuth(false);
     setActiveTab('events');
   };
 
@@ -32,10 +36,28 @@ export function App() {
     localStorage.removeItem(USER_KEY);
     setToken(null);
     setUser(null);
+    setShowAuth(false);
   };
 
   if (!token || !user) {
-    return <AuthView onAuthSuccess={handleAuthSuccess} />;
+    if (!showAuth) {
+      return (
+        <LandingPage
+          onOpenAuth={(mode) => {
+            setAuthMode(mode);
+            setShowAuth(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      );
+    }
+    return (
+      <AuthView
+        initialMode={authMode}
+        onBack={() => setShowAuth(false)}
+        onAuthSuccess={handleAuthSuccess}
+      />
+    );
   }
 
   return (

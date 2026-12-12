@@ -1,14 +1,20 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, Ticket, User as UserIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, Ticket, User as UserIcon } from 'lucide-react';
 import { api } from '../api/client';
 import type { User } from '../types';
 
 interface AuthViewProps {
+  initialMode?: 'login' | 'register';
+  onBack?: () => void;
   onAuthSuccess: (token: string, user: User) => void;
 }
 
-export function AuthView({ onAuthSuccess }: AuthViewProps) {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+export function AuthView({
+  initialMode = 'login',
+  onBack,
+  onAuthSuccess
+}: AuthViewProps) {
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -104,6 +110,16 @@ export function AuthView({ onAuthSuccess }: AuthViewProps) {
       {/* Right Auth Form Panel */}
       <div className="flex flex-col items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-md">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] transition-colors hover:text-[#111827]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Back to Home</span>
+            </button>
+          )}
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111827] text-white">
               <Ticket className="h-5 w-5" />
