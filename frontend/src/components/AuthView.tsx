@@ -102,8 +102,8 @@ export function AuthView({
         </div>
 
         <div className="relative z-10 flex items-center justify-between border-t border-[#374151] pt-6 text-xs text-[#6B7280]">
-          <span>EventBook Platform</span>
-          <span className="font-mono text-[#D1D5DB]">JWT · SQLite · ACID</span>
+          <span>EventBook · Curated Live Access</span>
+          <span className="text-[#D1D5DB]">Instant Passes</span>
         </div>
       </div>
 

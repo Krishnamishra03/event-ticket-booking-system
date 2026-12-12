@@ -111,18 +111,18 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
           <div className="relative z-10 space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-1.5 text-xs font-semibold text-[#374151]">
               <Sparkles className="h-3.5 w-3.5 text-[#111827]" />
-              <span>Instant Seat Lock · Zero Double Booking</span>
+              <span>Live Experiences · Instant Confirmation</span>
             </div>
 
             <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-6xl">
-              Curated live events,{' '}
+              Unforgettable live nights,{' '}
               <span className="text-[#6B7280]">reserved in seconds.</span>
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#6B7280] sm:text-lg">
-              Discover concerts, tech summits, sports finals, and theatre
-              premieres. Book verified seats with real-time availability and
-              effortless self-service cancellations.
+              From candlelit symphonies to front-row theatre, stadium finals, and
+              global summits—discover handpicked events and lock your seats
+              effortlessly.
             </p>
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
@@ -139,14 +139,14 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
                 onClick={() => onOpenAuth('login')}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D1D5DB] bg-white px-6 py-3.5 text-sm font-semibold text-[#374151] transition-all hover:border-[#111827] hover:bg-[#F9FAFB] hover:text-[#111827]"
               >
-                <span>Sign In / Demo Access</span>
+                <span>Sign In</span>
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs font-medium text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#111827]" />
-                Atomic seat transactions
+                Guaranteed seat lock
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#111827]" />
@@ -154,7 +154,7 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-[#111827]" />
-                Cancel before doors open
+                Cancel anytime before doors open
               </span>
             </div>
           </div>
@@ -393,20 +393,24 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
         </div>
       </section>
 
-      {/* Platform Features Bento */}
+      {/* Experience Highlights Bento */}
       <section id="features" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div className="rounded-3xl bg-[#111827] p-7 text-white shadow-md md:col-span-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
-              <Zap className="h-5 w-5" />
+          <div className="relative overflow-hidden rounded-3xl bg-[#111827] p-7 text-white shadow-md md:col-span-2">
+            <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-35" />
+            <div className="relative z-10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
+                <Zap className="h-5 w-5" />
+              </div>
+              <h3 className="font-display mt-5 text-2xl font-bold">
+                Guaranteed Seat Lock, Every Time
+              </h3>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#D1D5DB]">
+                Live seat counts update the moment you confirm. Every ticket you
+                book is instantly reserved in your name—no double bookings, no
+                last-minute surprises at the venue.
+              </p>
             </div>
-            <h3 className="font-display mt-5 text-2xl font-bold">
-              Atomic Inventory Protection
-            </h3>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#D1D5DB]">
-              Every booking and cancellation executes inside a database transaction,
-              guaranteeing seat counts stay accurate and preventing overselling.
-            </p>
           </div>
 
           <div className="rounded-3xl border border-[#E5E7EB] bg-white p-7 shadow-sm">
@@ -414,11 +418,11 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
               <Lock className="h-5 w-5" />
             </div>
             <h3 className="font-display mt-5 text-lg font-bold text-[#111827]">
-              JWT Role-Based Access
+              Flexible Cancellations
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#6B7280]">
-              Protected APIs separate attendee bookings from Admin Studio event
-              and capacity management.
+              Plans changed? Cancel any confirmed booking in one tap anytime
+              before the event begins—your seats are released automatically.
             </p>
           </div>
         </div>
@@ -433,11 +437,11 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
               <CalendarDays className="h-5 w-5 text-white" />
             </div>
             <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
-              Ready to book your next live experience?
+              Your next front-row moment awaits.
             </h2>
             <p className="mt-3 text-sm text-[#D1D5DB] sm:text-base">
-              Create an account in seconds or explore immediately with one-click
-              Demo User &amp; Demo Admin credentials.
+              Join attendees discovering live concerts, theatre premieres,
+              stadium sports, and flagship conferences—all in one place.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <button
@@ -453,7 +457,7 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 <ShieldCheck className="h-4 w-4" />
-                <span>Sign In with Demo</span>
+                <span>Sign In</span>
               </button>
             </div>
           </div>
@@ -463,8 +467,8 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
       {/* Footer */}
       <footer className="border-t border-[#E5E7EB] bg-white py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#6B7280] sm:flex-row sm:px-6 lg:px-8">
-          <span>EventBook · Event Ticket Booking System</span>
-          <span className="font-mono">React · Tailwind · Express · SQLite</span>
+          <span>EventBook · Curated Live Experiences</span>
+          <span>Concerts · Conferences · Sports · Theatre</span>
         </div>
       </footer>
     </div>
