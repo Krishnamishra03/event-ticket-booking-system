@@ -39,7 +39,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#111827]">
+    <div className="flex min-h-screen flex-col bg-[#F9FAFB] text-[#111827]">
       <Navbar
         user={user}
         activeTab={activeTab}
@@ -47,7 +47,7 @@ export function App() {
         onLogout={handleLogout}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-12 md:pt-8 lg:px-8">
         {activeTab === 'events' && (
           <EventsDashboard token={token} onBooked={() => {}} />
         )}
@@ -56,6 +56,13 @@ export function App() {
           <AdminDashboard token={token} />
         )}
       </main>
+
+      <footer className="hidden border-t border-[#E5E7EB] bg-white py-5 md:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-xs text-[#6B7280] lg:px-8">
+          <span>EventBook · Curated Live Access</span>
+          <span className="font-mono">SQLite · JWT · React</span>
+        </div>
+      </footer>
     </div>
   );
 }

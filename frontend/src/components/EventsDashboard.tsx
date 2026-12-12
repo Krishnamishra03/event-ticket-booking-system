@@ -228,8 +228,8 @@ export function EventsDashboard({ token, onBooked }: EventsDashboardProps) {
 
       {/* Category Pills + Search & Filter Bar */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {CATEGORIES.map((c) => {
               const active = category === c;
               return (
@@ -237,7 +237,7 @@ export function EventsDashboard({ token, onBooked }: EventsDashboardProps) {
                   key={c}
                   type="button"
                   onClick={() => handleCategoryPill(c)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-all ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-all ${
                     active
                       ? 'bg-[#111827] text-white shadow-sm'
                       : 'border border-[#E5E7EB] bg-white text-[#374151] hover:border-[#D1D5DB] hover:bg-[#F9FAFB]'
@@ -253,7 +253,7 @@ export function EventsDashboard({ token, onBooked }: EventsDashboardProps) {
           <button
             type="button"
             onClick={() => setShowAdvanced(!showAdvanced)}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all sm:w-auto ${
               showAdvanced
                 ? 'border-[#111827] bg-[#111827] text-white'
                 : 'border-[#D1D5DB] bg-white text-[#374151] hover:border-[#111827]'
@@ -294,7 +294,7 @@ export function EventsDashboard({ token, onBooked }: EventsDashboardProps) {
             <div className="flex gap-2">
               <button
                 type="submit"
-                className="rounded-xl bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#374151]"
+                className="flex-1 rounded-xl bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#374151] sm:flex-none"
               >
                 Search
               </button>
